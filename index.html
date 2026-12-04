@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Autorskie obrazy Magdaleny Stefańskiej inspirowane naturą. Zobacz prace i napisz o obrazie na zamówienie.">
+  <title>Magstef Art — obrazy na zamówienie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f4ef;
+      --ink: #25251f;
+      --muted: #77776e;
+      --line: #dedbd2;
+      --accent: #bd654b;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: -.7px; }
+    .wordmark span { color: var(--accent); }
+    .nav { display: flex; align-items: center; gap: 34px; font-size: 12px; color: var(--muted); }
+    .nav a:hover { color: var(--ink); }
+    .nav .contact-link { color: var(--ink); border-bottom: 1px solid var(--accent); padding-bottom: 5px; }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 48px;
+      padding: 82px 0 52px;
+    }
+
+    .eyebrow {
+      margin: 0 0 17px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(52px, 7.2vw, 92px);
+      font-weight: 500;
+      letter-spacing: -4px;
+      line-height: .99;
+    }
+
+    .intro-note {
+      max-width: 270px;
+      margin: 0 0 7px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .gallery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .filter {
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11px;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .filter:hover { color: var(--ink); border-color: var(--line); }
+    .filter[aria-pressed="true"] { color: #fff; background: var(--ink); }
+    .count { color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 34px 22px;
+      padding: 10px 0 86px;
+    }
+
+    .photo-card { min-width: 0; }
+    .photo-card[hidden] { display: none; }
+
+    .photo-button {
+      position: relative;
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      padding: 0;
+      border: 0;
+      background: #e6e1d8;
+      cursor: zoom-in;
+      text-align: left;
+    }
+
+    .photo-button::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(180deg, transparent 62%, rgb(0 0 0 / 24%));
+      opacity: 0;
+      transition: opacity .25s;
+    }
+
+    .photo-button:hover::after { opacity: 1; }
+    .photo-button img { display: block; width: 100%; aspect-ratio: 1 / 1.12; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .photo-card:nth-child(3n + 2) .photo-button img { aspect-ratio: 1 / 1.34; }
+    .photo-card:nth-child(3n) .photo-button img { aspect-ratio: 1 / .94; }
+    .photo-button:hover img { transform: scale(1.035); }
+
+    .photo-number {
+      position: absolute;
+      z-index: 1;
+      top: 15px;
+      left: 16px;
+      color: #fff;
+      font-size: 10px;
+      letter-spacing: 1px;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .photo-button:hover .photo-number, .photo-button:focus-visible .photo-number { opacity: 1; }
+    .photo-caption { display: flex; justify-content: space-between; gap: 12px; padding-top: 13px; }
+    .photo-title { margin: 0; font-family: var(--serif); font-size: 17px; font-weight: 500; }
+    .photo-location { margin: 5px 0 0; color: var(--muted); font-size: 10px; }
+    .photo-category { padding-top: 4px; color: var(--muted); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      padding: 65px 0 72px;
+      border-top: 1px solid var(--line);
+    }
+
+    .about h2 { margin: 0; font-family: var(--serif); font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -1.5px; line-height: 1.1; }
+    .about-copy { max-width: 470px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .about-copy p { margin: 0 0 18px; }
+    .about-copy a { color: var(--ink); border-bottom: 1px solid var(--accent); padding-bottom: 3px; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .lightbox {
+      width: min(1000px, calc(100% - 32px));
+      max-width: none;
+      max-height: calc(100% - 32px);
+      padding: 0;
+      border: 0;
+      background: #191916;
+      color: #fff;
+    }
+
+    .lightbox::backdrop { background: rgb(17 17 15 / 88%); backdrop-filter: blur(5px); }
+    .lightbox-inner { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 240px; }
+    .lightbox-image { display: block; max-width: 100%; max-height: calc(100vh - 100px); margin: auto; object-fit: contain; }
+    .lightbox-info { width: 230px; padding: 24px; }
+    .lightbox-info h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 24px; font-weight: 500; }
+    .lightbox-info p { margin: 0; color: #aaa99f; font-size: 11px; line-height: 1.7; }
+    .lightbox-credit { display: inline-block; margin-top: 16px; color: #fff; font-size: 10px; border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
+    .lightbox-close, .lightbox-arrow {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgb(255 255 255 / 28%);
+      border-radius: 50%;
+      background: rgb(20 20 18 / 55%);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .lightbox-close { position: absolute; z-index: 2; top: 16px; right: 16px; font-size: 21px; }
+    .lightbox-arrow { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); font-size: 22px; }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 246px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 600px); }
+      .topbar { min-height: 70px; }
+      .nav { gap: 17px; }
+      .nav a:not(.contact-link) { display: none; }
+      .intro { grid-template-columns: 1fr; gap: 23px; padding: 65px 0 39px; }
+      h1 { letter-spacing: -2.5px; }
+      .intro-note { max-width: 390px; }
+      .gallery-head { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .filters { gap: 3px; }
+      .filter { padding: 8px 11px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 13px; padding-bottom: 62px; }
+      .photo-card:nth-child(3n + 2) .photo-button img, .photo-card:nth-child(3n) .photo-button img { aspect-ratio: 1 / 1.12; }
+      .photo-title { font-size: 15px; }
+      .photo-category { display: none; }
+      .about { grid-template-columns: 1fr; gap: 24px; padding: 48px 0; }
+      .lightbox-inner { display: block; }
+      .lightbox-image { width: 100%; max-height: calc(100vh - 150px); }
+      .lightbox-info { width: auto; padding: 15px 20px 20px; }
+      .lightbox-info h2 { font-size: 20px; }
+      .lightbox-next { right: 14px; }
+    }
+
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 28px); }
+      .wordmark { font-size: 20px; }
+      .gallery { gap: 22px 10px; }
+      .photo-caption { padding-top: 10px; }
+      .photo-title { font-size: 14px; }
+      footer { flex-direction: column; gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="wordmark" href="#" aria-label="Magstef Art — strona główna">magstef<span>.</span>art</a>
+    <nav class="nav" aria-label="Nawigacja główna">
+      <a href="#galeria">Obrazy</a>
+      <a href="#o-mnie">O pracowni</a>
+      <a class="contact-link" href="https://www.instagram.com/magstef_art/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Magdalena Stefańska · autorskie malarstwo</p>
+        <h1 id="page-title">Kawałek natury<br>na Twojej ścianie.</h1>
+      </div>
+      <p class="intro-note">Maluję obrazy inspirowane naturą — pełne koloru, kwiatów i małych opowieści. Każda praca powstaje ręcznie, z myślą o tym, by ożywić Twój dom.</p>
+    </section>
+
+    <section id="galeria" aria-label="Galeria fotografii">
+      <div class="gallery-head">
+        <div class="filters" role="group" aria-label="Filtruj prace">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">Wszystkie prace</button>
+          <button class="filter" type="button" data-filter="obrazy" aria-pressed="false">Obrazy</button>
+          <button class="filter" type="button" data-filter="proces" aria-pressed="false">Z pracowni</button>
+        </div>
+        <span class="count" id="photo-count" aria-live="polite"></span>
+      </div>
+
+      <div class="gallery" id="photo-gallery">
+        <article class="photo-card" data-category="obrazy" data-title="Widok na lato" data-location="Obraz autorski · akryl na płótnie" data-full="./assets/art-01.jpg" data-post="https://www.instagram.com/magstef_art/p/DYg9PS2DXwG/">
+          <button class="photo-button" type="button" aria-label="Pokaż obraz: Widok na lato">
+            <img src="./assets/art-01.jpg" alt="Kolorowy obraz morza widzianego przez okno z cytrynami" loading="eager">
+            <span class="photo-number">01 / 06</span>
+          </button>
+          <div class="photo-caption"><div><h2 class="photo-title">Widok na lato</h2><p class="photo-location">Obraz autorski · akryl na płótnie</p></div><span class="photo-category">Obraz</span></div>
+        </article>
+
+        <article class="photo-card" data-category="obrazy" data-title="Spacer wśród drzew" data-location="Obraz autorski · pejzaż" data-full="./assets/art-03.jpg" data-post="https://www.instagram.com/magstef_art/reel/DbV1J2RN2-X/">
+          <button class="photo-button" type="button" aria-label="Pokaż obraz: Spacer wśród drzew">
+            <img src="./assets/art-03.jpg" alt="Malarski pejzaż z dwiema postaciami spacerującymi wśród drzew" loading="lazy">
+            <span class="photo-number">02 / 06</span>
+          </button>
+          <div class="photo-caption"><div><h2 class="photo-title">Spacer wśród drzew</h2><p class="photo-location">Obraz autorski · pejzaż</p></div><span class="photo-category">Obraz</span></div>
+        </article>
+
+        <article class="photo-card" data-category="obrazy" data-title="Okno na morze" data-location="Obraz autorski · akryl na płótnie" data-full="./assets/art-06.jpg" data-post="https://www.instagram.com/magstef_art/p/DaClIGmDc6v/">
+          <button class="photo-button" type="button" aria-label="Pokaż obraz: Okno na morze">
+            <img src="./assets/art-06.jpg" alt="Obraz kobiety w niebieskiej sukni patrzącej na morze przez ukwiecone okno" loading="lazy">
+            <span class="photo-number">03 / 06</span>
+          </button>
+          <div class="photo-caption"><div><h2 class="photo-title">Okno na morze</h2><p class="photo-location">Obraz autorski · akryl na płótnie</p></div><span class="photo-category">Obraz</span></div>
+        </article>
+
+        <article class="photo-card" data-category="obrazy" data-title="Leśna baśń" data-location="Obraz autorski · natura" data-full="./assets/art-12.jpg" data-post="https://www.instagram.com/magstef_art/p/DXwPtgbjNyy/">
+          <button class="photo-button" type="button" aria-label="Pokaż obraz: Leśna baśń">
+            <img src="./assets/art-12.jpg" alt="Obraz niebieskiego jelenia pośród białych kwiatów i zieleni" loading="lazy">
+            <span class="photo-number">04 / 06</span>
+          </button>
+          <div class="photo-caption"><div><h2 class="photo-title">Leśna baśń</h2><p class="photo-location">Obraz autorski · natura</p></div><span class="photo-category">Obraz</span></div>
+        </article>
+
+        <article class="photo-card" data-category="proces" data-title="Kolory na palecie" data-location="Z pracowni · praca nad obrazem" data-full="./assets/art-05.jpg" data-post="https://www.instagram.com/magstef_art/reel/DaPhBxBtuva/">
+          <button class="photo-button" type="button" aria-label="Pokaż kulisy pracy nad obrazem: Kolory na palecie">
+            <img src="./assets/art-05.jpg" alt="Paleta farb i pędzel przed obrazem nadmorskiego tarasu" loading="lazy">
+            <span class="photo-number">05 / 06</span>
+          </button>
+          <div class="photo-caption"><div><h2 class="photo-title">Kolory na palecie</h2><p class="photo-location">Z pracowni · praca nad obrazem</p></div><span class="photo-category">Proces</span></div>
+        </article>
+
+        <article class="photo-card" data-category="proces" data-title="Pierwsze pociągnięcia" data-location="Z pracowni · detal procesu" data-full="./assets/art-11.jpg" data-post="https://www.instagram.com/magstef_art/reel/DX3gvNeMuqw/">
+          <button class="photo-button" type="button" aria-label="Pokaż kulisy pracy nad obrazem: Pierwsze pociągnięcia">
+            <img src="./assets/art-11.jpg" alt="Dłoń z pędzlem malująca zielone drzewa na płótnie" loading="lazy">
+            <span class="photo-number">06 / 06</span>
+          </button>
+          <div class="photo-caption"><div><h2 class="photo-title">Pierwsze pociągnięcia</h2><p class="photo-location">Z pracowni · detal procesu</p></div><span class="photo-category">Proces</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="o-mnie">
+      <div>
+        <p class="eyebrow">Obrazy na zamówienie</p>
+        <h2>Ręcznie malowane.<br>Stworzone dla Ciebie.</h2>
+      </div>
+      <div class="about-copy">
+        <p>Magdalena Stefańska tworzy autorskie obrazy inspirowane naturą. Każde płótno powstaje ręcznie i może stać się wyjątkowym akcentem w Twoim wnętrzu.</p>
+        <p>Masz pomysł na obraz lub szukasz czegoś do swojego domu? Napisz bezpośrednio na Instagramie — tam znajdziesz też więcej prac, kulisy malowania i opinie.</p>
+        <a href="https://www.instagram.com/magstef_art/" target="_blank" rel="noopener noreferrer">Zapytaj o obraz na Instagramie ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Magstef Art · Magdalena Stefańska</span>
+    <span>Zdjęcia prac pochodzą z profilu <a href="https://www.instagram.com/magstef_art/" target="_blank" rel="noopener noreferrer">@magstef_art</a>.</span>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Podgląd zdjęcia">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Zamknij podgląd">×</button>
+      <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
+      <img class="lightbox-image" id="lightbox-image" alt="">
+      <button class="lightbox-arrow lightbox-next" type="button" aria-label="Następne zdjęcie">›</button>
+      <div class="lightbox-info"><h2 id="lightbox-title"></h2><p id="lightbox-location"></p><a class="lightbox-credit" id="lightbox-credit" href="https://www.instagram.com/magstef_art/" target="_blank" rel="noopener noreferrer">Zobacz oryginał na Instagramie ↗</a></div>
+    </div>
+  </dialog>
+
+  <script>
+    const cards = [...document.querySelectorAll(".photo-card")];
+    const filterButtons = [...document.querySelectorAll(".filter")];
+    const count = document.querySelector("#photo-count");
+    const lightbox = document.querySelector("#lightbox");
+    const lightboxImage = document.querySelector("#lightbox-image");
+    const lightboxTitle = document.querySelector("#lightbox-title");
+    const lightboxLocation = document.querySelector("#lightbox-location");
+    let activePhotos = cards;
+    let activeIndex = 0;
+
+    function updateCount(visible) {
+      count.textContent = `${visible} ${visible === 1 ? "praca" : visible >= 2 && visible <= 4 ? "prace" : "prac"}`;
+    }
+
+    function setFilter(category) {
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = category === "all" || card.dataset.category === category;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      activePhotos = cards.filter((card) => !card.hidden);
+      updateCount(visible);
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        setFilter(button.dataset.filter);
+      });
+    });
+
+    function showPhoto(index) {
+      activeIndex = (index + activePhotos.length) % activePhotos.length;
+      const card = activePhotos[activeIndex];
+      lightboxImage.src = card.dataset.full;
+      lightboxImage.alt = card.querySelector("img").alt;
+      lightboxTitle.textContent = card.dataset.title;
+      lightboxLocation.textContent = card.dataset.location;
+      document.querySelector("#lightbox-credit").href = card.dataset.post;
+    }
+
+    cards.forEach((card) => {
+      card.querySelector(".photo-button").addEventListener("click", () => {
+        activePhotos = cards.filter((item) => !item.hidden);
+        showPhoto(activePhotos.indexOf(card));
+        lightbox.showModal();
+      });
+    });
+
+    document.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+    document.querySelector(".lightbox-prev").addEventListener("click", () => showPhoto(activeIndex - 1));
+    document.querySelector(".lightbox-next").addEventListener("click", () => showPhoto(activeIndex + 1));
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (!lightbox.open) return;
+      if (event.key === "ArrowLeft") showPhoto(activeIndex - 1);
+      if (event.key === "ArrowRight") showPhoto(activeIndex + 1);
+      if (event.key === "Escape") lightbox.close();
+    });
+
+    setFilter("all");
+  </script>
+</body>
+</html>
